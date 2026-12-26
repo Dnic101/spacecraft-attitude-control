@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.asv
+*.mex*
+slprj/
+*.slxc
+.DS_Store
