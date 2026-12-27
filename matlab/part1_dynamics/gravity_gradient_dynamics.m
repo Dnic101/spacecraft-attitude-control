@@ -1,5 +1,5 @@
 function gravity_gradient_dynamics()
-%% MAIN SCRIPT: AE 434 - Spacecraft Gravity-Gradient Attitude Dynamics
+%% MAIN SCRIPT: Spacecraft Gravity-Gradient Attitude Dynamics
 %
 %  Author: Dominic J. D'Aquin
 %  Description:
@@ -28,7 +28,7 @@ function gravity_gradient_dynamics()
     format long g;
 
     fprintf('\n=============================================================\n');
-    fprintf('       AE 434: GRAVITY-GRADIENT ATTITUDE PROJECT             \n');
+    fprintf('       GRAVITY-GRADIENT ATTITUDE DYNAMICS             \n');
     fprintf('=============================================================\n');
 
     %% ====================================================================

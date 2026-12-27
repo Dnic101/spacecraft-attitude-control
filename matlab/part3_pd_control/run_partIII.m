@@ -1,5 +1,5 @@
 function run_partIII()
-%% MAIN SCRIPT: AE 434 - Project Part III, Control Design and Performance Analysis
+%% MAIN SCRIPT: PD Control Design and Performance Analysis
 %
 % Author: Dominic J. D'Aquin
 % Description:
@@ -26,7 +26,7 @@ function run_partIII()
    set(groot,'defaultFigureVisible','off');
 
    fprintf('\n=============================================================\n');
-   fprintf('     AE 434: PART III - CONTROL DESIGN & PERFORMANCE          \n');
+   fprintf('     PD CONTROL DESIGN & PERFORMANCE          \n');
    fprintf('=============================================================\n');
    fprintf('MATLAB %s\n', version);
    need = {'Control System Toolbox','Symbolic Math Toolbox','Simulink'};

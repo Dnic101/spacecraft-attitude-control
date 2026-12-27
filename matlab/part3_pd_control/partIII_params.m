@@ -1,5 +1,5 @@
 function P = partIII_params()
-%% PARAMETER BLOCK: AE 434 Project Part III - Control Design and Performance
+%% PARAMETER BLOCK: PD Control Design and Performance
 %
 % Author: Dominic J. D'Aquin
 % Description:

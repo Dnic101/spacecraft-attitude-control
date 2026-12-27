@@ -1,5 +1,5 @@
 function part2_models_and_plots()
-%% AE 434 - Spacecraft Attitude Control under Gravity-Gradient Torque
+%% Spacecraft Attitude Control under Gravity-Gradient Torque
 %  Project Part II: s-domain and t-domain model
 %  Author: Dominic J. D'Aquin
 %
@@ -105,7 +105,7 @@ function part2_models_and_plots()
     assert(max(abs(real(eigenvalues))) < 1e-9, ...
         'Unexpected nonzero real part in the open-loop eigenvalues.');
 
-    fprintf('\nAE 434 PROJECT PART II - VERIFIED CONSTANTS\n');
+    fprintf('\nSIMULINK MODELS - VERIFIED CONSTANTS\n');
     fprintf('n       = %.12e rad/s\n',n);
     fprintf('T_orbit = %.9f s = %.6f min\n',T_orbit,T_orbit/60);
     fprintf('k1 = %.12e 1/s^2\n',k1);
