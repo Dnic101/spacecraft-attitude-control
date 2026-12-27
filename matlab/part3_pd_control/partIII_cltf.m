@@ -48,7 +48,7 @@ Npf = -Ir*k2*s*(kdy*s + kpy);                        % TF_psi,phi_ref
 Nfp = -Iy*k5*s*(kdr*s + kpr);                        % TF_phi,psi_ref
 Nff = (Ir*(s^2 + k1) + kdr*s + kpr)*(kdy*s + kpy);   % TF_phi,phi_ref
 Nth = kdp*s + kpp;
-Dth = Ip*s^2 + kdp*s + 3*(Ir - Iy)*n^2 + kpp;        % matches handout hint
+Dth = Ip*s^2 + kdp*s + 3*(Ir - Iy)*n^2 + kpp;
 
 % Verify the closed forms against the matrix result (must all be 0)
 chk = simplify([T(1,1)*Dsys - Npp, T(1,2)*Dsys - Npf; ...

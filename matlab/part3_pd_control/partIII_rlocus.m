@@ -8,7 +8,7 @@ function RL = partIII_rlocus(P, R, outdir)
 %   so  1 + K*N_K(s)/D_K(s) = 0  is the standard root-locus form.
 %   Roll-yaw gains (kpr, kdr, kpy, kdy): 4th-order Delta_sys (4 poles).
 %   Pitch gains (kpp, kdp): 2nd-order Ipitch*s^2 + kdp*s + 3(Iroll-Iyaw)n^2 + kpp.
-%   Case 'hold'  : other gains at small non-zero values (assignment hint).
+%   Case 'hold'  : other gains at small non-zero values.
 %   Case 'design': other gains at the Task 3 design values (tuning view).
 
    v  = R.sym.vars;   s = v.s;

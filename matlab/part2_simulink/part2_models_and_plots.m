@@ -1,4 +1,4 @@
-function AE434_Part2_DAQUIN()
+function part2_models_and_plots()
 %% AE 434 - Spacecraft Attitude Control under Gravity-Gradient Torque
 %  Project Part II: s-domain and t-domain model
 %  Author: Dominic J. D'Aquin
@@ -22,7 +22,7 @@ function AE434_Part2_DAQUIN()
 
     originalFolder = pwd;
     outputFolder = fullfile(originalFolder, ...
-        ['AE434_Part2_Run_' datestr(now,'yyyymmdd_HHMMSSFFF')]);
+        ['attitude_sim_run_' datestr(now,'yyyymmdd_HHMMSSFFF')]);
     [ok,msg] = mkdir(outputFolder);
     assert(ok,'Could not create output folder: %s',msg);
     folderCleanup = onCleanup(@() cd(originalFolder)); %#ok<NASGU>
@@ -126,27 +126,27 @@ function AE434_Part2_DAQUIN()
         'A',A,'B',B,'C',C,'Dss',Dss);
 
     %% Problem 4 - required two-Step disturbance construction
-    disturbanceModel = 'AE434_Part2_Disturbance_DAQUIN';
+    disturbanceModel = 'attitude_disturbance_model';
     BuildDisturbanceModel(disturbanceModel);
     ApplyPresentationSettings(disturbanceModel);
     ExportSimulinkDiagram(disturbanceModel, ...
-        'AE434_Fig_4_Disturbance_Block_Diagram');
+        'attitude_fig_4_Disturbance_Block_Diagram');
     ExportDisturbanceSignalPlot();
 
     %% Problems 2 and 5 - detailed open-loop model and simulations
-    openModel = 'AE434_Part2_OpenLoop_DAQUIN';
+    openModel = 'attitude_openloop_model';
     BuildOpenLoopModel(openModel,T_orbit);
     InstallModelData(openModel,modelData);
     ConfigureOpenLoopPulseCase(openModel,1);
     ApplyPresentationSettings(openModel);
     ExportSimulinkDiagram(openModel, ...
-        'AE434_Fig_2_OpenLoop_Block_Diagram');
+        'attitude_fig_2_OpenLoop_Block_Diagram');
     ExportSimulinkDiagram([openModel '/Roll_Dynamics'], ...
-        'AE434_Fig_2a_Roll_Dynamics_Subsystem');
+        'attitude_fig_2a_Roll_Dynamics_Subsystem');
     ExportSimulinkDiagram([openModel '/Pitch_Dynamics'], ...
-        'AE434_Fig_2b_Pitch_Dynamics_Subsystem');
+        'attitude_fig_2b_Pitch_Dynamics_Subsystem');
     ExportSimulinkDiagram([openModel '/Yaw_Dynamics'], ...
-        'AE434_Fig_2c_Yaw_Dynamics_Subsystem');
+        'attitude_fig_2c_Yaw_Dynamics_Subsystem');
 
     axisNames = {'roll','pitch','yaw'};
     maxAnglesDeg = zeros(3,3);
@@ -202,8 +202,8 @@ function AE434_Part2_DAQUIN()
         max(maxRateReferenceError));
     results = array2table(maxAnglesDeg,'VariableNames', ...
         {'Roll_deg','Pitch_deg','Yaw_deg'},'RowNames',axisNames);
-    writetable(results,'AE434_Sampled_Peaks.csv','WriteRowNames',true);
-    save('AE434_Verification.mat','modelData','maxAnglesDeg', ...
+    writetable(results,'attitude_sampled_peaks.csv','WriteRowNames',true);
+    save('attitude_verification.mat','modelData','maxAnglesDeg', ...
         'maxRatesDegPerSec','maxAngleReferenceError', ...
         'maxRateReferenceError','maxScaledTfError');
 
@@ -212,7 +212,7 @@ function AE434_Part2_DAQUIN()
     % structural model open without unresolved-variable highlighting.
     % These zeros are not a proposed controller design; no closed-loop
     % simulation is used as evidence of disturbance rejection in Part II.
-    closedModel = 'AE434_Part2_PD_ClosedLoop_DAQUIN';
+    closedModel = 'attitude_pd_closedloop_model';
     BuildPDClosedLoopModel(closedModel,T_orbit);
     pdData = modelData;
     pdData.kp = 0;
@@ -220,16 +220,16 @@ function AE434_Part2_DAQUIN()
     InstallModelData(closedModel,pdData);
     ApplyPresentationSettings(closedModel);
     ExportSimulinkDiagram(closedModel, ...
-        'AE434_Fig_6_PD_Closed_Loop_Block_Diagram');
+        'attitude_fig_6_PD_Closed_Loop_Block_Diagram');
     ExportSimulinkDiagram([closedModel '/Roll_PD'], ...
-        'AE434_Fig_6a_PD_Controller_Subsystem');
+        'attitude_fig_6a_PD_Controller_Subsystem');
     ExportArchitectureFigures();
 
     fprintf('\nGenerated Simulink models:\n');
     fprintf('  %s.slx\n',disturbanceModel);
     fprintf('  %s.slx\n',openModel);
     fprintf('  %s.slx\n',closedModel);
-    fprintf('\nGenerated MATLAB/Simulink figure files use the prefix AE434_Fig_.\n');
+    fprintf('\nGenerated MATLAB/Simulink figure files use the prefix attitude_fig_.\n');
     fprintf('PASS: all analytical and numerical consistency checks completed.\n');
     fprintf('Output folder: %s\n',outputFolder);
     fprintf('PD model: kp=kd=0 are placeholders, not tuned gains.\n');
@@ -606,11 +606,11 @@ function ExportDisturbanceSignalPlot()
     title('Two-Step Disturbance Signal','Interpreter','latex');
     set(gca,'FontName','Times New Roman','FontSize',11,'LineWidth',0.9);
 
-    exportgraphics(fig,'AE434_Fig_4a_Disturbance_Signal.png', ...
+    exportgraphics(fig,'attitude_fig_4a_Disturbance_Signal.png', ...
         'Resolution',300);
-    exportgraphics(fig,'AE434_Fig_4a_Disturbance_Signal.pdf', ...
+    exportgraphics(fig,'attitude_fig_4a_Disturbance_Signal.pdf', ...
         'ContentType','vector');
-    savefig(fig,'AE434_Fig_4a_Disturbance_Signal.fig');
+    savefig(fig,'attitude_fig_4a_Disturbance_Signal.fig');
 end
 
 
@@ -636,7 +636,7 @@ function ExportResponsePlot(t,anglesDeg,T_orbit,activeAxis)
     legend('Location','best','Interpreter','latex');
     set(gca,'FontName','Times New Roman','FontSize',11,'LineWidth',0.9);
 
-    baseName = ['AE434_Fig_5_' upper(activeAxis(1)) activeAxis(2:end) ...
+    baseName = ['attitude_fig_5_' upper(activeAxis(1)) activeAxis(2:end) ...
         '_Disturbance_Response'];
     exportgraphics(fig,[baseName '.png'],'Resolution',300);
     exportgraphics(fig,[baseName '.pdf'],'ContentType','vector');
@@ -756,7 +756,7 @@ end
 
 
 function ExportArchitectureFigures()
-    diagrams = jsondecode('[{"name":"AE434_Fig_2_Architecture","limits":[0,12,0,5],"boxes":[{"x":3.5,"y":3.5,"w":3,"h":1,"label":"Roll dynamics\n(two integrators)"},{"x":3.5,"y":0.7,"w":3,"h":1,"label":"Yaw dynamics\n(two integrators)"},{"x":8.4,"y":2,"w":2.6,"h":1,"label":"Pitch dynamics\n(two integrators)"}],"circles":[],"edges":[{"points":[[0.4,4],[3.5,4]]},{"points":[[6.5,4],[11.6,4]]},{"points":[[0.4,1.2],[3.5,1.2]]},{"points":[[6.5,1.2],[11.6,1.2]]},{"points":[[4.3,3.5],[4.3,1.7]]},{"points":[[5.7,1.7],[5.7,3.5]]},{"points":[[7,2.5],[8.4,2.5]]},{"points":[[11,2.5],[11.8,2.5]]}],"labels":[{"x":1.7,"y":4.35,"text":"$u_{\\mathrm{roll}}$ (N m)","size":16},{"x":10.4,"y":4.35,"text":"$\\psi$ (rad)","size":16},{"x":1.7,"y":1.55,"text":"$u_{\\mathrm{yaw}}$ (N m)","size":16},{"x":10.4,"y":1.55,"text":"$\\phi$ (rad)","size":16},{"x":3.83,"y":2.6,"text":"$\\dot\\psi$","size":18},{"x":6.18,"y":2.6,"text":"$\\dot\\phi$","size":18},{"x":7.65,"y":2.85,"text":"$u_{\\mathrm{pitch}}$","size":15},{"x":11.52,"y":2.85,"text":"$\\theta$","size":18},{"x":6,"y":0.25,"text":"Rate coupling is internal to the roll and yaw acceleration sums.","size":15}],"dots":[]},{"name":"AE434_Fig_6_Architecture","limits":[0,12,0,4.5],"boxes":[{"x":3.1,"y":2,"w":2.4,"h":1,"label":"PD controllers\n$(k_p+k_d s)I_3$"},{"x":7.5,"y":2,"w":2,"h":1,"label":"Coupled plant\n$G(s)$"}],"circles":[{"x":2,"y":2.5,"r":0.22},{"x":6.6,"y":2.5,"r":0.22}],"edges":[{"points":[[0.4,2.5],[1.78,2.5]]},{"points":[[2.22,2.5],[3.1,2.5]]},{"points":[[5.5,2.5],[6.38,2.5]]},{"points":[[6.82,2.5],[7.5,2.5]]},{"points":[[9.5,2.5],[11.6,2.5]]},{"points":[[6.6,3.9],[6.6,2.72]]},{"points":[[10.3,2.5],[10.3,0.65],[2,0.65],[2,2.28]]}],"labels":[{"x":1,"y":3,"text":"$\\mathbf{r}=\\mathbf{0}$","size":16},{"x":2.65,"y":2.88,"text":"$\\mathbf{e}$","size":16},{"x":5.95,"y":2.88,"text":"$\\mathbf{u}_c$","size":16},{"x":7.16,"y":2.88,"text":"$\\mathbf{u}$","size":16},{"x":10.7,"y":3.12,"text":"$\\mathbf{y}=[\\psi,\\theta,\\phi]^T$","size":16},{"x":7.1,"y":3.85,"text":"$\\mathbf{d}$ (N m)","size":16},{"x":1.6,"y":2.75,"text":"+","size":17},{"x":1.72,"y":2.08,"text":"-","size":19},{"x":6.22,"y":2.75,"text":"+","size":17},{"x":6.92,"y":2.92,"text":"+","size":17},{"x":6,"y":0.27,"text":"Unity feedback on all three Euler angles; signals ordered roll, pitch, yaw.","size":15}],"dots":[{"x":10.3,"y":2.5}]}]');
+    diagrams = jsondecode('[{"name":"attitude_fig_2_Architecture","limits":[0,12,0,5],"boxes":[{"x":3.5,"y":3.5,"w":3,"h":1,"label":"Roll dynamics\n(two integrators)"},{"x":3.5,"y":0.7,"w":3,"h":1,"label":"Yaw dynamics\n(two integrators)"},{"x":8.4,"y":2,"w":2.6,"h":1,"label":"Pitch dynamics\n(two integrators)"}],"circles":[],"edges":[{"points":[[0.4,4],[3.5,4]]},{"points":[[6.5,4],[11.6,4]]},{"points":[[0.4,1.2],[3.5,1.2]]},{"points":[[6.5,1.2],[11.6,1.2]]},{"points":[[4.3,3.5],[4.3,1.7]]},{"points":[[5.7,1.7],[5.7,3.5]]},{"points":[[7,2.5],[8.4,2.5]]},{"points":[[11,2.5],[11.8,2.5]]}],"labels":[{"x":1.7,"y":4.35,"text":"$u_{\\mathrm{roll}}$ (N m)","size":16},{"x":10.4,"y":4.35,"text":"$\\psi$ (rad)","size":16},{"x":1.7,"y":1.55,"text":"$u_{\\mathrm{yaw}}$ (N m)","size":16},{"x":10.4,"y":1.55,"text":"$\\phi$ (rad)","size":16},{"x":3.83,"y":2.6,"text":"$\\dot\\psi$","size":18},{"x":6.18,"y":2.6,"text":"$\\dot\\phi$","size":18},{"x":7.65,"y":2.85,"text":"$u_{\\mathrm{pitch}}$","size":15},{"x":11.52,"y":2.85,"text":"$\\theta$","size":18},{"x":6,"y":0.25,"text":"Rate coupling is internal to the roll and yaw acceleration sums.","size":15}],"dots":[]},{"name":"attitude_fig_6_Architecture","limits":[0,12,0,4.5],"boxes":[{"x":3.1,"y":2,"w":2.4,"h":1,"label":"PD controllers\n$(k_p+k_d s)I_3$"},{"x":7.5,"y":2,"w":2,"h":1,"label":"Coupled plant\n$G(s)$"}],"circles":[{"x":2,"y":2.5,"r":0.22},{"x":6.6,"y":2.5,"r":0.22}],"edges":[{"points":[[0.4,2.5],[1.78,2.5]]},{"points":[[2.22,2.5],[3.1,2.5]]},{"points":[[5.5,2.5],[6.38,2.5]]},{"points":[[6.82,2.5],[7.5,2.5]]},{"points":[[9.5,2.5],[11.6,2.5]]},{"points":[[6.6,3.9],[6.6,2.72]]},{"points":[[10.3,2.5],[10.3,0.65],[2,0.65],[2,2.28]]}],"labels":[{"x":1,"y":3,"text":"$\\mathbf{r}=\\mathbf{0}$","size":16},{"x":2.65,"y":2.88,"text":"$\\mathbf{e}$","size":16},{"x":5.95,"y":2.88,"text":"$\\mathbf{u}_c$","size":16},{"x":7.16,"y":2.88,"text":"$\\mathbf{u}$","size":16},{"x":10.7,"y":3.12,"text":"$\\mathbf{y}=[\\psi,\\theta,\\phi]^T$","size":16},{"x":7.1,"y":3.85,"text":"$\\mathbf{d}$ (N m)","size":16},{"x":1.6,"y":2.75,"text":"+","size":17},{"x":1.72,"y":2.08,"text":"-","size":19},{"x":6.22,"y":2.75,"text":"+","size":17},{"x":6.92,"y":2.92,"text":"+","size":17},{"x":6,"y":0.27,"text":"Unity feedback on all three Euler angles; signals ordered roll, pitch, yaw.","size":15}],"dots":[{"x":10.3,"y":2.5}]}]');
     for k = 1:numel(diagrams)
         d = diagrams(k);
         fig = figure('Color','w','Position',[80,80,1200,100*d.limits(4)]);

@@ -1,5 +1,7 @@
 # Spacecraft Attitude Control
 
+[![Verify](https://github.com/Dnic101/spacecraft-attitude-control/actions/workflows/verify.yml/badge.svg)](https://github.com/Dnic101/spacecraft-attitude-control/actions/workflows/verify.yml)
+
 3-axis gravity-gradient spacecraft attitude dynamics, Simulink modeling, and PD control design for a rigid satellite in a 500 km circular low Earth orbit, with an independent headless Python verification mirror.
 
 ## Problem & Model Summary
@@ -17,7 +19,7 @@ A three-axis PD controller is designed by pole placement (`wn = 0.20 rad/s`, `ze
 
 - `matlab/part1_dynamics/`: Gravity-gradient equilibrium verification, linearized equations, and independent Jacobian check.
 - `matlab/part2_simulink/`: Open-loop and closed-loop Simulink model generator and disturbance response scripts.
-- `matlab/part3_pd_control/`: Single-source parameter block (`partIII_params.m`), PD gain synthesis, root locus sweeps, closed-loop transfer functions, and `AE434_PartIII_PD_Model.slx`.
+- `matlab/part3_pd_control/`: Single-source parameter block (`partIII_params.m`), PD gain synthesis, root locus sweeps, closed-loop transfer functions, and `gravity_gradient_pd_model.slx`.
 - `python/verify_attitude_control.py`: Independent NumPy/SciPy verification mirror and headless figure generator (no MATLAB license required).
 - `figures/`: Generated high-DPI plots.
 

@@ -16,7 +16,7 @@ function mdl = build_partIII_model(P, outdir)
 %   Derivative path: kd*Nf*s/(s+Nf) (filtered derivative, Nf in partIII_params)
 %   so that a step reference does not produce an unbounded numerical spike.
 
-   mdl = 'AE434_PartIII_PD_Model';
+   mdl = 'gravity_gradient_pd_model';
    if bdIsLoaded(mdl), close_system(mdl, 0); end
    new_system(mdl);
    set_param(mdl, 'Solver','ode45', 'StopTime','Tstop', ...

@@ -44,7 +44,7 @@ function P = partIII_params()
    P.zeta = 1.30;     % Design damping ratio [-] (>1 because the PD zero adds overshoot)
 
    % "Small non-zero" values held on the other gains while one gain is swept
-   % for the root-locus plots (assignment Task 2 hint).
+   % for the root-locus plots.
    P.hold_kp = 0.01;  % [N*m/rad]
    P.hold_kd = 0.01;  % [N*m*s/rad]
 

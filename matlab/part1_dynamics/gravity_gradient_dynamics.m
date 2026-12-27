@@ -1,4 +1,4 @@
-function AE434_Gravity_Gradient_DAQUIN()
+function gravity_gradient_dynamics()
 %% MAIN SCRIPT: AE 434 - Spacecraft Gravity-Gradient Attitude Dynamics
 %
 %  Author: Dominic J. D'Aquin
@@ -85,7 +85,7 @@ function AE434_Gravity_Gradient_DAQUIN()
     fprintf('\n--- PART 2: Linearized Model / Jacobian Validation ---\n');
 
     % State ordering: [roll; pitch; yaw; roll rate; pitch rate; yaw rate].
-    % The professor's linearized EOM are:
+    % Linearized gravity-gradient equations of motion:
     % Iroll*psi_ddot + (Iroll-Ipitch+Iyaw)*n*phi_dot
     %       + 4*(Ipitch-Iyaw)*n^2*psi = 0
     % Ipitch*theta_ddot + 3*(Iroll-Iyaw)*n^2*theta = 0
@@ -180,7 +180,7 @@ function AE434_Gravity_Gradient_DAQUIN()
     title('Linearized Gravity-Gradient Attitude Response: 500 km Orbit');
     legend('Roll \psi','Pitch \theta','Yaw \phi','Location','best');
     xlim([0 num_orbits]);
-    exportgraphics(gcf,'AE434_Attitude_Angles.png','Resolution',220);
+    exportgraphics(gcf,'attitude_angles.png','Resolution',220);
 
     % --- Plot 2: Angular rate response ---
     figure('Name','Attitude Rates','Color','w','Position',[110 110 930 570]);
@@ -193,11 +193,11 @@ function AE434_Gravity_Gradient_DAQUIN()
     title('Body-to-LVLH Angular-Rate Response');
     legend('Roll rate','Pitch rate','Yaw rate','Location','best');
     xlim([0 num_orbits]);
-    exportgraphics(gcf,'AE434_Attitude_Rates.png','Resolution',220);
+    exportgraphics(gcf,'attitude_rates.png','Resolution',220);
 
     fprintf('\nOutput figures saved as:\n');
-    fprintf('  AE434_Attitude_Angles.png\n');
-    fprintf('  AE434_Attitude_Rates.png\n');
+    fprintf('  attitude_angles.png\n');
+    fprintf('  attitude_rates.png\n');
     fprintf('\nPASS: Equilibrium, linearization, and simulation checks.\n');
 end
 
