@@ -17,9 +17,9 @@ A three-axis PD controller is designed by pole placement (`wn = 0.20 rad/s`, `ze
 
 ## Repository Structure
 
-- `matlab/part1_dynamics/`: Gravity-gradient equilibrium verification, linearized equations, and independent Jacobian check.
-- `matlab/part2_simulink/`: Open-loop and closed-loop Simulink model generator and disturbance response scripts.
-- `matlab/part3_pd_control/`: Single-source parameter block (`partIII_params.m`), PD gain synthesis, root locus sweeps, closed-loop transfer functions, and `gravity_gradient_pd_model.slx`.
+- `matlab/dynamics/`: Gravity-gradient equilibrium verification, linearized equations, and independent Jacobian check.
+- `matlab/simulink_models/`: Open-loop and closed-loop Simulink model generator and disturbance response scripts.
+- `matlab/pd_control/`: Single-source parameter block (`pd_params.m`), PD gain synthesis, root locus sweeps, closed-loop transfer functions, and `gravity_gradient_pd_model.slx`.
 - `python/verify_attitude_control.py`: Independent NumPy/SciPy verification mirror and headless figure generator (no MATLAB license required).
 - `figures/`: Generated high-DPI plots.
 
@@ -32,8 +32,8 @@ python3 python/verify_attitude_control.py
 
 ### MATLAB / Simulink Batch Run
 ```bash
-cd matlab/part3_pd_control
-matlab -batch "run_partIII"
+cd matlab/pd_control
+matlab -batch "run_pd_control"
 ```
 
 ## Verification Summary

@@ -1,5 +1,5 @@
-function RL = partIII_rlocus(P, R, outdir)
-%% TASK 2: ROOT-LOCUS PLOTS FOR ALL SIX GAINS (Symbolic Math + Control System)
+function RL = pd_root_locus(P, R, outdir)
+%% ROOT-LOCUS PLOTS FOR ALL SIX GAINS (Symbolic Math + Control System)
 %
 % Author: Dominic J. D'Aquin
 % Description:
@@ -9,10 +9,10 @@ function RL = partIII_rlocus(P, R, outdir)
 %   Roll-yaw gains (kpr, kdr, kpy, kdy): 4th-order Delta_sys (4 poles).
 %   Pitch gains (kpp, kdp): 2nd-order Ipitch*s^2 + kdp*s + 3(Iroll-Iyaw)n^2 + kpp.
 %   Case 'hold'  : other gains at small non-zero values.
-%   Case 'design': other gains at the Task 3 design values (tuning view).
+%   Case 'design': other gains at the pole-placement design values (tuning view).
 
    v  = R.sym.vars;   s = v.s;
-   g  = partIII_gain_values(P);
+   g  = pd_gain_values(P);
    gainSyms   = [v.kpr v.kdr v.kpy v.kdy v.kpp v.kdp];
    gainNames  = {'kpr','kdr','kpy','kdy','kpp','kdp'};
    gainTex    = {'k_{pr}','k_{dr}','k_{py}','k_{dy}','k_{pp}','k_{dp}'};
@@ -60,7 +60,7 @@ function RL = partIII_rlocus(P, R, outdir)
          RL.(name).N = NKn;   RL.(name).D = DKn;
          RL.(name).OLpoles = roots(DKn);   RL.(name).zeros = roots(NKn);
          RL.(name).designPoles = pK;
-         fprintf('[Task 2] %-16s zeros = %s\n', name, mat2str(roots(NKn).', 4));
+         fprintf('[Root locus] %-16s zeros = %s\n', name, mat2str(roots(NKn).', 4));
       end
    end
 end

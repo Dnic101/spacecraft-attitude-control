@@ -1,9 +1,9 @@
-function part2_models_and_plots()
+function simulink_models_and_plots()
 %% Spacecraft Attitude Control under Gravity-Gradient Torque
-%  Project Part II: s-domain and t-domain model
+%  Open-loop and closed-loop s-domain and t-domain Simulink models
 %  Author: Dominic J. D'Aquin
 %
-%  This file is the figure and Simulink-model generator for Part II.
+%  This file is the figure and Simulink-model generator for the open-loop and closed-loop models.
 %  It creates:
 %    1) the required two-Step disturbance model;
 %    2) a true gain-sum-integrator open-loop plant model;
@@ -28,7 +28,7 @@ function part2_models_and_plots()
     folderCleanup = onCleanup(@() cd(originalFolder)); %#ok<NASGU>
     cd(outputFolder);
 
-    %% Part I parameters retained for Part II
+    %% Parameters retained from the dynamics model
     mu_E = 3.986004418e14;       % Earth gravitational parameter [m^3/s^2]
     R_E = 6378.137e3;            % Earth equatorial radius [m]
     h = 500e3;                   % Circular-orbit altitude [m]
@@ -40,7 +40,7 @@ function part2_models_and_plots()
     Ipitch = 200;                % [kg*m^2]
     Iyaw = 100;                  % [kg*m^2]
 
-    %% Problem 1 - normalized constants
+    %% Normalized gravity-gradient constants
     k1 = 4*(Ipitch-Iyaw)*n^2/Iroll;
     k2 = (Iroll-Ipitch+Iyaw)*n/Iroll;
     k3 = 3*(Iroll-Iyaw)*n^2/Ipitch;
@@ -125,7 +125,7 @@ function part2_models_and_plots()
         'k1',k1,'k2',k2,'k3',k3,'k4',k4,'k5',k5, ...
         'A',A,'B',B,'C',C,'Dss',Dss);
 
-    %% Problem 4 - required two-Step disturbance construction
+    %% Two-step disturbance pulse construction
     disturbanceModel = 'attitude_disturbance_model';
     BuildDisturbanceModel(disturbanceModel);
     ApplyPresentationSettings(disturbanceModel);
@@ -133,7 +133,7 @@ function part2_models_and_plots()
         'attitude_fig_4_Disturbance_Block_Diagram');
     ExportDisturbanceSignalPlot();
 
-    %% Problems 2 and 5 - detailed open-loop model and simulations
+    %% Detailed open-loop model and simulations
     openModel = 'attitude_openloop_model';
     BuildOpenLoopModel(openModel,T_orbit);
     InstallModelData(openModel,modelData);
@@ -207,11 +207,11 @@ function part2_models_and_plots()
         'maxRatesDegPerSec','maxAngleReferenceError', ...
         'maxRateReferenceError','maxScaledTfError');
 
-    %% Problem 6 - three-axis PD closed-loop diagram
+    %% Three-axis PD closed-loop diagram
     % kp and kd are untuned design parameters. Zero placeholders let the
     % structural model open without unresolved-variable highlighting.
     % These zeros are not a proposed controller design; no closed-loop
-    % simulation is used as evidence of disturbance rejection in Part II.
+    % simulation is used as evidence of disturbance rejection.
     closedModel = 'attitude_pd_closedloop_model';
     BuildPDClosedLoopModel(closedModel,T_orbit);
     pdData = modelData;

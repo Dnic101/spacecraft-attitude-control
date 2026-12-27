@@ -1,6 +1,6 @@
-function S = partIII_step_tf(P, R, outdir)
-%% TASK 3 (check): UNIT-STEP PERFORMANCE FROM THE tf OBJECTS (ideal PD)
-%   Used to cross-check the Simulink results of partIII_simulink_runs.m.
+function S = pd_step_tf(P, R, outdir)
+%% UNIT-STEP PERFORMANCE CHECK FROM THE tf OBJECTS (ideal PD)
+%   Used to cross-check the Simulink results of pd_simulink_runs.m.
    t = (0:0.001:P.Tstep).';
    sysList = {R.tf.T(1,1), R.tf.T(2,2), R.tf.Tp};
    names   = {'psi_psiref','phi_phiref','theta_thetaref'};

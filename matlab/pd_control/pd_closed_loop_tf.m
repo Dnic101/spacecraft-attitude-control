@@ -1,5 +1,5 @@
-function R = partIII_cltf(P, outdir)
-%% TASK 1: CLOSED-LOOP TRANSFER FUNCTIONS (Symbolic Math Toolbox)
+function R = pd_closed_loop_tf(P, outdir)
+%% CLOSED-LOOP TRANSFER FUNCTIONS (Symbolic Math Toolbox)
 %
 % Author: Dominic J. D'Aquin
 % Description:
@@ -36,7 +36,7 @@ T  = simplify((eye(2) + G*C) \ (G*C));
 Tp = simplify(Gp*Cp/(1 + Gp*Cp));
 
 % Closed-loop characteristic polynomial Delta_sys = det(G^-1 + C), where the
-% inverse plant is the polynomial matrix of Part II Eqs. (12),(14) times I:
+% inverse plant is the polynomial matrix of the linearized plant times I:
 Ginv = [Ir*(s^2 + k1), Ir*k2*s; Iy*k5*s, Iy*(s^2 + k4)];
 assert(all(isAlways(simplify(Ginv*G - eye(2)) == 0), 'all'), 'G^-1 check failed');
 Dsys = collect(expand(det(Ginv + C)), s);
@@ -55,7 +55,7 @@ chk = simplify([T(1,1)*Dsys - Npp, T(1,2)*Dsys - Npf; ...
                 T(2,1)*Dsys - Nfp, T(2,2)*Dsys - Nff]);
 chk_p = simplify(Tp*Dth - Nth);
 assert(all(isAlways(chk(:) == 0)) && isAlways(chk_p == 0), 'Closed-form CLTF check failed');
-fprintf('[Task 1] Symbolic CLTFs verified against (I+GC)^-1 GC.\n');
+fprintf('[CLTF] Symbolic CLTFs verified against (I+GC)^-1 GC.\n');
 
 %% 5) Collect numerator/denominator ------------------------------------------
 names = {'psi_psiref','psi_phiref','phi_psiref','phi_phiref'};
@@ -65,7 +65,7 @@ R.sym.vars = struct('s',s,'Ir',Ir,'Iy',Iy,'Ip',Ip,'n',n,'kpr',kpr,'kdr',kdr, ...
                     'kpy',kpy,'kdy',kdy,'kpp',kpp,'kdp',kdp);
 
 %% 6) Numeric substitution -> tf objects -------------------------------------
-g = partIII_gain_values(P);
+g = pd_gain_values(P);
 symlist = [Ir Iy Ip n kpr kdr kpy kdy kpp kdp];
 vallist = [P.Iroll P.Iyaw P.Ipitch P.n g.kpr g.kdr g.kpy g.kdy g.kpp g.kdp];
 Dn = sym2poly(subs(Dsys, symlist, vallist));
@@ -103,16 +103,16 @@ fclose(fid);
 k = R.num.k;  b = k(1) + k(4) - k(2)*k(5);  c = k(1)*k(4);
 olp = roots([1 0 b 0 c]);
 R.num.OL_rollyaw = olp;  R.num.OL_pitch = roots([1 0 k(3)]);
-fprintf('[Task 1] Open loop: b = %.4g, c = %.4g, b^2-4c = %.4g\n', b, c, b^2-4*c);
-fprintf('[Task 1] OL roll-yaw poles / n = %s\n', mat2str((olp/P.n).', 4));
+fprintf('[CLTF] Open loop: b = %.4g, c = %.4g, b^2-4c = %.4g\n', b, c, b^2-4*c);
+fprintf('[CLTF] OL roll-yaw poles / n = %s\n', mat2str((olp/P.n).', 4));
 if b > 0 && c > 0 && b^2 - 4*c > 0
-    fprintf('[Task 1] Roll-yaw open loop: all poles on jw-axis -> marginally (neutrally) stable.\n');
+    fprintf('[CLTF] Roll-yaw open loop: all poles on jw-axis -> marginally (neutrally) stable.\n');
 else
-    fprintf('[Task 1] WARNING: roll-yaw open loop UNSTABLE for these MOIs.\n');
+    fprintf('[CLTF] WARNING: roll-yaw open loop UNSTABLE for these MOIs.\n');
 end
 if k(3) > 0
-    fprintf('[Task 1] Pitch open loop: +/- j*%.4g rad/s -> marginally stable.\n', sqrt(k(3)));
+    fprintf('[CLTF] Pitch open loop: +/- j*%.4g rad/s -> marginally stable.\n', sqrt(k(3)));
 else
-    fprintf('[Task 1] WARNING: pitch open loop UNSTABLE (Iroll < Iyaw).\n');
+    fprintf('[CLTF] WARNING: pitch open loop UNSTABLE (Iroll < Iyaw).\n');
 end
 end

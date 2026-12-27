@@ -1,5 +1,5 @@
-function g = partIII_gain_values(P)
-%% TASK 3: GAIN SELECTION (pole placement on each axis)
+function g = pd_gain_values(P)
+%% PD GAIN SELECTION (pole placement on each axis)
 %   I*s^2 + kd*s + kp = I*(s^2 + 2*zeta*wn*s + wn^2)
 %   kp = I*wn^2        [N*m/rad]
 %   kd = 2*zeta*wn*I   [N*m*s/rad]

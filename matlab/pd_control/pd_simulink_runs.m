@@ -1,19 +1,19 @@
-function SIM = partIII_simulink_runs(P, mdl, outdir)
-%% TASKS 3-4: SIMULINK UNIT-STEP AND DISTURBANCE RUNS (headless)
+function SIM = pd_simulink_runs(P, mdl, outdir)
+%% SIMULINK UNIT-STEP AND DISTURBANCE RUNS (headless)
 %
 % Author: Dominic J. D'Aquin
 % Description:
-%   Task 3: unit step on psi_ref, theta_ref, phi_ref (one at a time), d = 0.
-%   Task 4: Part II pulse (0.5 N*m, 1.0-1.1 s) on roll, pitch, yaw
-%           (one at a time, Part II Problem 5 cases 1-3), r = 0.
+%   Unit step on psi_ref, theta_ref, phi_ref (one at a time), d = 0.
+%   Disturbance pulse (0.5 N*m, 1.0-1.1 s) on roll, pitch, yaw
+%           (one axis at a time), r = 0.
 %   stepinfo is computed from the logged Simulink data.
 
-   g = partIII_gain_values(P);
+   g = pd_gain_values(P);
    axesList = {'Roll','Pitch','Yaw'};
    lineSpec = {'r-','b--','k-.'};
    legTxt   = {'Roll \psi','Pitch \theta','Yaw \phi'};
 
-   %% ---------------- Task 3: unit steps ----------------
+   %% ---------------- Unit steps ----------------
    rows = {};  STEP = struct();
    fig = figure('Visible','off','Color','w','Position',[80 80 1400 430]);
    for a = 1:3
@@ -41,7 +41,7 @@ function SIM = partIII_simulink_runs(P, mdl, outdir)
    disp(SIM.stepinfo);
    SIM.step = STEP;
 
-   %% ---------------- Task 4: disturbance pulse ----------------
+   %% ---------------- Disturbance pulse ----------------
    rows = {};  DIST = struct();
    for a = 1:3
       d = zeros(1,3);  d(a) = P.d_amp;
@@ -49,7 +49,7 @@ function SIM = partIII_simulink_runs(P, mdl, outdir)
       [t, Y, U] = GetSignals(out);
       DIST.(axesList{a}) = struct('t',t,'Y',Y,'U',U);
       [pk, ipk] = max(abs(rad2deg(Y)), [], 1);
-      OL = P.partII_peaks_deg(a,:);
+      OL = P.open_loop_peaks_deg(a,:);
       ratio = pk./OL;  ratio(OL == 0) = NaN;
       rows(end+1,:) = {[axesList{a} '_torque'], pk(1), pk(2), pk(3), t(ipk(1)), t(ipk(2)), t(ipk(3)), ...
           OL(1), OL(2), OL(3), ratio(1), ratio(2), ratio(3), ...

@@ -1,19 +1,19 @@
-function mdl = build_partIII_model(P, outdir)
+function mdl = build_pd_model(P, outdir)
 %% SIMULINK MODEL BUILDER: PD-controlled coupled attitude model (no GUI needed)
 %
 % Author: Dominic J. D'Aquin
 % Description:
-%   Rebuilds the Part II architecture programmatically and closes it with PD:
-%     * Roll/Pitch/Yaw Dynamics subsystems = Part II Figs. 2-4
+%   Rebuilds the open-loop Simulink architecture programmatically and closes it with PD:
+%     * Roll/Pitch/Yaw Dynamics subsystems from the open-loop model
 %       (1/I gain, -k angle feedback, signed -k2*phi_dot / -k5*psi_dot rate
 %       coupling inside the receiving subsystem, two cascaded integrators)
-%     * Disturbance subsystems = Part II Fig. 5 (Step_Up + Step_Down)
-%     * PD subsystems = Part II Fig. 11 (parallel kp and kd paths)
-%     * Disturbance added AFTER the controller, BEFORE the plant (Part II Fig. 10/13)
+%     * Disturbance subsystems from the open-loop model (Step_Up + Step_Down)
+%     * PD subsystems (parallel kp and kd paths)
+%     * Disturbance added AFTER the controller, BEFORE the plant (closed-loop model)
 %     * Unity negative feedback on each Euler angle
 %   All numeric values are workspace variables set by Simulink.SimulationInput,
 %   so the saved .slx contains no hard-coded numbers.
-%   Derivative path: kd*Nf*s/(s+Nf) (filtered derivative, Nf in partIII_params)
+%   Derivative path: kd*Nf*s/(s+Nf) (filtered derivative, Nf in pd_params)
 %   so that a step reference does not produce an unbounded numerical spike.
 
    mdl = 'gravity_gradient_pd_model';
@@ -40,11 +40,11 @@ function mdl = build_partIII_model(P, outdir)
    AddPort(plant, 'Outport', 'psi',     1, [520  50 550  64]);
    AddPort(plant, 'Outport', 'theta',   2, [520 200 550 214]);
    AddPort(plant, 'Outport', 'phi',     3, [520 350 550 364]);
-   % Roll: psi_ddot = u_roll/Iroll - k1*psi - k2*phi_dot   (Part II Eq. 26)
+   % Roll: psi_ddot = u_roll/Iroll - k1*psi - k2*phi_dot   (linearized roll equation)
    AxisDynamics([plant '/Roll_Dynamics'], 'Iroll', 'k1', 'k2', 'psi', 'phi_dot', [200  30 360 110]);
-   % Pitch: theta_ddot = u_pitch/Ipitch - k3*theta        (Part II Eq. 27)
+   % Pitch: theta_ddot = u_pitch/Ipitch - k3*theta        (linearized pitch equation)
    AxisDynamics([plant '/Pitch_Dynamics'],'Ipitch','k3', '',   'theta', '',    [200 180 360 240]);
-   % Yaw: phi_ddot = u_yaw/Iyaw - k4*phi - k5*psi_dot      (Part II Eq. 28)
+   % Yaw: phi_ddot = u_yaw/Iyaw - k4*phi - k5*psi_dot      (linearized yaw equation)
    AxisDynamics([plant '/Yaw_Dynamics'],  'Iyaw',  'k4', 'k5', 'phi', 'psi_dot', [200 330 360 410]);
    add_line(plant, 'u_roll/1',  'Roll_Dynamics/1');
    add_line(plant, 'u_pitch/1', 'Pitch_Dynamics/1');
@@ -81,7 +81,7 @@ function mdl = build_partIII_model(P, outdir)
       add_line(mdl, sprintf('Coupled_Plant/%d', a), [outVar{a} '/1'], 'autorouting','on');
       add_line(mdl, sprintf('Coupled_Plant/%d', a), [se '/2'], 'autorouting','on');  % feedback
    end
-   % Scope on [psi; theta; phi] (as in Part II Fig. 13)
+   % Scope on [psi; theta; phi] (attitude angle vector)
    add_block('simulink/Signal Routing/Mux', [mdl '/Mux_Angles'], 'Inputs','3', ...
        'Position',[860 300 865 380]);
    add_block('simulink/Sinks/Scope', [mdl '/Closed_Loop_Scope'], 'Position',[900 325 930 355]);
@@ -113,7 +113,7 @@ function AddPort(sys, type, name, num, pos)
 end
 
 function PDController(sys, kp, kd, pos)
-   % Part II Fig. 11: parallel proportional and derivative paths.
+   % PD subsystem: parallel proportional and derivative paths.
    add_block('built-in/Subsystem', sys, 'Position',pos);
    AddPort(sys, 'Inport',  'Error',          1, [20 70 50 84]);
    AddPort(sys, 'Outport', 'Control_Torque', 1, [380 70 410 84]);
@@ -129,7 +129,7 @@ function PDController(sys, kp, kd, pos)
 end
 
 function PulseGenerator(sys, ampVar, pos)
-   % Part II Fig. 5: +amp step at t_up plus -amp step at t_down.
+   % Disturbance pulse: +amp step at t_up plus -amp step at t_down.
    add_block('built-in/Subsystem', sys, 'Position',pos);
    AddPort(sys, 'Outport', 'v', 1, [300 70 330 84]);
    add_block('simulink/Sources/Step', [sys '/Step_Up'], 'Time','t_up', ...
@@ -143,7 +143,7 @@ function PulseGenerator(sys, ampVar, pos)
 end
 
 function AxisDynamics(sys, Ivar, kAng, kRate, ang, rateIn, pos)
-   % Part II Figs. 2-4: acc = u/I - kAng*angle - kRate*(coupled rate)
+   % Axis dynamics: acc = u/I - kAng*angle - kRate*(coupled rate)
    add_block('built-in/Subsystem', sys, 'Position',pos);
    AddPort(sys, 'Inport',  ['u_' ang], 1, [20 40 50 54]);
    AddPort(sys, 'Outport', ang,          1, [560 40 590 54]);

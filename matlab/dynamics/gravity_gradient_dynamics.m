@@ -32,9 +32,9 @@ function gravity_gradient_dynamics()
     fprintf('=============================================================\n');
 
     %% ====================================================================
-    %%             PART 1: OPERATING POINT AND ORBIT PARAMETERS
+    %%             OPERATING POINT AND ORBIT PARAMETERS
     %% ====================================================================
-    fprintf('\n--- PART 1: Operating Point / Orbit Verification ---\n');
+    fprintf('\n--- Operating Point / Orbit Verification ---\n');
 
     mu_E = 3.986004418e14;     % Earth gravitational parameter [m^3/s^2]
     R_E = 6378.137e3;          % Earth equatorial reference radius [m]
@@ -80,9 +80,9 @@ function gravity_gradient_dynamics()
     fprintf('STATUS: PASS (Qeq = I, omega_B/R_eq = 0).\n');
 
     %% ====================================================================
-    %%           PART 2: LINEARIZED EQUATIONS AND JACOBIAN CHECK
+    %%           LINEARIZED EQUATIONS AND JACOBIAN CHECK
     %% ====================================================================
-    fprintf('\n--- PART 2: Linearized Model / Jacobian Validation ---\n');
+    fprintf('\n--- Linearized Model / Jacobian Validation ---\n');
 
     % State ordering: [roll; pitch; yaw; roll rate; pitch rate; yaw rate].
     % Linearized gravity-gradient equations of motion:
@@ -133,9 +133,9 @@ function gravity_gradient_dynamics()
         'Eigenvalue real parts indicate non-neutral linear stability.');
 
     %% ====================================================================
-    %%             PART 3: ODE45 SIMULATION AND VERIFICATION
+    %%             ODE45 SIMULATION AND VERIFICATION
     %% ====================================================================
-    fprintf('\n--- PART 3: Numerical Simulation ---\n');
+    fprintf('\n--- Numerical Simulation ---\n');
 
     % Arbitrary SMALL initial perturbations. Degrees are converted to rad
     % before the integration; plots are displayed in familiar degrees.
