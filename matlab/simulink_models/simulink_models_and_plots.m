@@ -5,16 +5,16 @@ function simulink_models_and_plots()
 %
 %  This file is the figure and Simulink-model generator for the open-loop and closed-loop models.
 %  It creates:
-%    1) the required two-Step disturbance model;
+%    1) the two-step disturbance model;
 %    2) a true gain-sum-integrator open-loop plant model;
-%    3) the three required open-loop disturbance-response plots;
+%    3) the three open-loop disturbance-response plots;
 %    4) the three-axis PD closed-loop model with additive disturbances.
 %
 %  Detailed diagrams and response plots come from Simulink. Two additional
 %  vector architecture schematics are drawn using MATLAB graphics.
 %  Each run writes to a new dated folder and preserves earlier results.
 %
-%  Required products:
+%  Generated outputs:
 %    MATLAB, Simulink, and Control System Toolbox.
 %
 %  Units:

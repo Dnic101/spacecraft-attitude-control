@@ -32,7 +32,7 @@ function run_pd_control()
    need = {'Control System Toolbox','Symbolic Math Toolbox','Simulink'};
    v = ver;  have = {v.Name};
    for k = 1:numel(need)
-      assert(any(strcmp(have, need{k})), 'Missing required product: %s', need{k});
+      assert(any(strcmp(have, need{k})), 'Missing required toolbox: %s', need{k});
    end
 
    %% [1] PARAMETERS
