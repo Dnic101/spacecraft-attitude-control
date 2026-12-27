@@ -3,8 +3,8 @@ function R = partIII_cltf(P, outdir)
 %
 % Author: Dominic J. D'Aquin
 % Description:
-%   Open loop (Part III handout Eqs. 1-2 = Part II Eqs. 20-24) closed with
-%   three PD controllers (handout Eqs. 3-4 = Part II Fig. 10):
+%   Open-loop linearized gravity-gradient dynamics closed with
+%   three single-axis PD controllers:
 %       e = r - y,  uc = C_PD*e,  u = uc + d,  y = G*u
 %   => y = (I + G*C_PD)^-1 * G*C_PD * r   (d = 0)
 %   Returns symbolic and numeric (tf) closed-loop systems in struct R.
@@ -13,7 +13,7 @@ function R = partIII_cltf(P, outdir)
 syms s
 syms Ir Iy Ip n positive
 syms kpr kdr kpy kdy kpp kdp real
-% k-definitions exactly as in the handout
+% Nondimensional gravity-gradient stiffness coefficients
 k1 = 4*(Ip - Iy)*n^2/Ir;
 k2 = (Ir - Ip + Iy)*n/Ir;
 k3 = 3*(Ir - Iy)*n^2/Ip;
